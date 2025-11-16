@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho - Vibe Tools</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-white text-gray-900">
+    <!-- ... existing header code ... -->
+
+    <!-- Cart Page -->
+    <section class="py-12 min-h-screen">
+        <div class="container mx-auto px-4">
+            <h1 class="text-3xl font-bold mb-8" style="font-family: 'Poppins', sans-serif;">
+                Meu Carrinho
+            </h1>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Cart Items -->
+                <div class="lg:col-span-2">
+                    <div id="cartItems" class="space-y-4">
+                        <!-- Items will be inserted here -->
+                    </div>
+                    <div id="emptyCart" class="hidden text-center py-12">
+                        <p class="text-xl text-gray-400 mb-6">Seu carrinho está vazio</p>
+                        <a href="index.html" class="cta-button inline-block">Continuar Comprando</a>
+                    </div>
+                </div>
+
+                <!-- Cart Summary -->
+                <div>
+                    <div class="bg-gray-900 rounded-xl p-6 sticky top-24">
+                        <h2 class="font-bold text-xl mb-6" style="font-family: 'Poppins', sans-serif;">
+                            Resumo do Pedido
+                        </h2>
+                        
+                        <div class="space-y-3 mb-6">
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Subtotal</span>
+                                <span id="subtotal">R$ 0,00</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Frete</span>
+                                <span id="shipping">A calcular</span>
+                            </div>
+                            <div class="flex justify-between text-green-400">
+                                <span>Desconto PIX (5%)</span>
+                                <span id="pixDiscount">-R$ 0,00</span>
+                            </div>
+                            <div class="border-t border-gray-800 pt-3 flex justify-between text-xl font-bold">
+                                <span>Total</span>
+                                <span class="text-amber-500" id="total">R$ 0,00</span>
+                            </div>
+                        </div>
+
+                        <button id="checkoutBtn" class="w-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-black py-4 rounded-lg font-bold text-lg transition transform hover:scale-105 mb-3">
+                            Finalizar Compra
+                        </button>
+                        
+                        <a href="index.html" class="block text-center text-gray-400 hover:text-amber-500 transition">
+                            Continuar Comprando
+                        </a>
+
+                        <div class="mt-6 pt-6 border-t border-gray-800">
+                            <p class="text-sm text-gray-400 mb-2">💰 Ganhe 5% OFF pagando no PIX</p>
+                            <p class="text-sm text-gray-400">🚚 Frete grátis acima de R$ 199</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ... existing footer code ... -->
+
+    <script src="https://unpkg.com/imask"></script>
+    <script src="main.js"></script>
+    <script src="carrinho.js"></script>
+</body>
+</html>

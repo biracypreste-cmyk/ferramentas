@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Conta - Vibe Tools</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-white text-gray-900">
+    <!-- ... existing header code ... -->
+
+    <!-- Account Page -->
+    <section class="py-12 min-h-screen">
+        <div class="container mx-auto px-4">
+            <h1 class="text-3xl font-bold mb-8" style="font-family: 'Poppins', sans-serif;">
+                Minha Conta
+            </h1>
+
+            <div class="grid lg:grid-cols-4 gap-8">
+                <!-- Sidebar Menu -->
+                <aside class="lg:col-span-1">
+                    <div class="bg-gray-900 rounded-xl p-6">
+                        <nav class="space-y-2">
+                            <button class="account-tab active w-full text-left px-4 py-3 rounded-lg hover:bg-gray-800 transition" data-tab="orders">
+                                Meus Pedidos
+                            </button>
+                            <button class="account-tab w-full text-left px-4 py-3 rounded-lg hover:bg-gray-800 transition" data-tab="favorites">
+                                Favoritos
+                            </button>
+                            <button class="account-tab w-full text-left px-4 py-3 rounded-lg hover:bg-gray-800 transition" data-tab="addresses">
+                                Endereços
+                            </button>
+                            <button class="account-tab w-full text-left px-4 py-3 rounded-lg hover:bg-gray-800 transition" data-tab="profile">
+                                Meus Dados
+                            </button>
+                        </nav>
+                    </div>
+                </aside>
+
+                <!-- Content Area -->
+                <div class="lg:col-span-3">
+                    <!-- Orders Tab -->
+                    <div id="orders" class="tab-panel">
+                        <div class="bg-gray-900 rounded-xl p-6">
+                            <h2 class="font-bold text-2xl mb-6">Meus Pedidos</h2>
+                            <div class="space-y-4">
+                                <div class="bg-gray-800 rounded-lg p-6">
+                                    <div class="flex items-center justify-between mb-4">
+                                        <div>
+                                            <p class="font-semibold text-lg">Pedido #12345</p>
+                                            <p class="text-sm text-gray-400">Realizado em 15/01/2025</p>
+                                        </div>
+                                        <span class="bg-green-900 text-green-400 px-4 py-2 rounded-full text-sm font-semibold">
+                                            Entregue
+                                        </span>
+                                    </div>
+                                    <div class="border-t border-gray-700 pt-4">
+                                        <p class="text-gray-300 mb-2">2 itens • Total: R$ 949,80</p>
+                                        <button class="text-amber-500 hover:text-amber-400 font-semibold text-sm">
+                                            Ver Detalhes →
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="bg-gray-800 rounded-lg p-6">
+                                    <div class="flex items-center justify-between mb-4">
+                                        <div>
+                                            <p class="font-semibold text-lg">Pedido #12344</p>
+                                            <p class="text-sm text-gray-400">Realizado em 10/01/2025</p>
+                                        </div>
+                                        <span class="bg-amber-900 text-amber-400 px-4 py-2 rounded-full text-sm font-semibold">
+                                            Em Trânsito
+                                        </span>
+                                    </div>
+                                    <div class="border-t border-gray-700 pt-4">
+                                        <p class="text-gray-300 mb-2">1 item • Total: R$ 349,90</p>
+                                        <button class="text-amber-500 hover:text-amber-400 font-semibold text-sm">
+                                            Rastrear Pedido →
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Favorites Tab -->
+                    <div id="favorites" class="tab-panel hidden">
+                        <div class="bg-gray-900 rounded-xl p-6">
+                            <h2 class="font-bold text-2xl mb-6">Meus Favoritos</h2>
+                            <div id="favoritesList" class="grid md:grid-cols-2 gap-6">
+                                <!-- Favorites will be inserted here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Addresses Tab -->
+                    <div id="addresses" class="tab-panel hidden">
+                        <div class="bg-gray-900 rounded-xl p-6">
+                            <div class="flex items-center justify-between mb-6">
+                                <h2 class="font-bold text-2xl">Meus Endereços</h2>
+                                <button class="bg-amber-500 hover:bg-amber-600 text-black px-4 py-2 rounded-lg font-semibold transition">
+                                    + Novo Endereço
+                                </button>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="bg-gray-800 rounded-lg p-6">
+                                    <div class="flex items-start justify-between mb-3">
+                                        <h3 class="font-semibold">Casa</h3>
+                                        <span class="bg-amber-900 text-amber-400 px-3 py-1 rounded-full text-xs font-semibold">
+                                            Principal
+                                        </span>
+                                    </div>
+                                    <p class="text-gray-300 text-sm">
+                                        Av. Paulista, 1000 - Apto 101<br>
+                                        Bela Vista, São Paulo - SP<br>
+                                        CEP: 01310-100
+                                    </p>
+                                    <div class="flex gap-3 mt-4">
+                                        <button class="text-amber-500 hover:text-amber-400 text-sm font-semibold">
+                                            Editar
+                                        </button>
+                                        <button class="text-red-500 hover:text-red-400 text-sm font-semibold">
+                                            Excluir
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Profile Tab -->
+                    <div id="profile" class="tab-panel hidden">
+                        <div class="bg-gray-900 rounded-xl p-6">
+                            <h2 class="font-bold text-2xl mb-6">Meus Dados</h2>
+                            <form class="space-y-4">
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium mb-2">Nome Completo</label>
+                                        <input type="text" value="João Silva" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:border-amber-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium mb-2">CPF</label>
+                                        <input type="text" value="123.456.789-00" disabled class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-gray-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium mb-2">E-mail</label>
+                                        <input type="email" value="joao@email.com" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:border-amber-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium mb-2">Telefone</label>
+                                        <input type="tel" value="(11) 99999-9999" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:border-amber-500">
+                                    </div>
+                                </div>
+                                <button type="submit" class="bg-amber-500 hover:bg-amber-600 text-black px-6 py-3 rounded-lg font-semibold transition">
+                                    Salvar Alterações
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ... existing footer code ... -->
+
+    <script src="https://unpkg.com/imask"></script>
+    <script src="main.js"></script>
+    <script src="conta.js"></script>
+</body>
+</html>

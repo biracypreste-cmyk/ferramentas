@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ferramentas Elétricas - Vibe Tools</title>
+    <meta name="description" content="Encontre as melhores ferramentas elétricas com preços especiais e entrega rápida.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-white text-gray-900">
+    <!-- Include same header as index.html -->
+    <div class="top-banner bg-gradient-to-r from-amber-500 to-orange-500 text-black py-2">
+        <p class="text-center text-sm font-medium">🚚 FRETE GRÁTIS para SP capital acima de R$ 199</p>
+    </div>
+
+    <header class="header-main bg-gray-900 sticky top-0 z-50 shadow-lg">
+        <!-- ... existing header code ... -->
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="bg-gray-900 border-b border-gray-800">
+        <div class="container mx-auto px-4 py-3">
+            <nav class="flex items-center gap-2 text-sm text-gray-400">
+                <a href="index.html" class="hover:text-amber-500">Home</a>
+                <span>›</span>
+                <span class="text-gray-200">Ferramentas Elétricas</span>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Category Page -->
+    <section class="py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex gap-8">
+                <!-- Sidebar Filters -->
+                <aside class="hidden lg:block w-64 flex-shrink-0">
+                    <div class="filter-sidebar">
+                        <h3 class="filter-title">Filtros</h3>
+                        
+                        <!-- Price Range -->
+                        <div class="filter-section">
+                            <h4>Faixa de Preço</h4>
+                            <div class="space-y-2">
+                                <label class="filter-option">
+                                    <input type="checkbox" class="filter-checkbox" data-filter="price" data-value="0-200">
+                                    <span class="text-sm">Até R$ 200</span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" class="filter-checkbox" data-filter="price" data-value="200-500">
+                                    <span class="text-sm">R$ 200 - R$ 500</span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" class="filter-checkbox" data-filter="price" data-value="500-999999">
+                                    <span class="text-sm">Acima de R$ 500</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Brand -->
+                        <div class="filter-section">
+                            <h4>Marca</h4>
+                            <div class="space-y-2">
+                                <label class="filter-option">
+                                    <input type="checkbox" class="filter-checkbox" data-filter="brand" data-value="PowerMax">
+                                    <span class="text-sm">PowerMax</span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" class="filter-checkbox" data-filter="brand" data-value="TechDrill">
+                                    <span class="text-sm">TechDrill</span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" class="filter-checkbox" data-filter="brand" data-value="Makita">
+                                    <span class="text-sm">Makita</span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" class="filter-checkbox" data-filter="brand" data-value="ProCut">
+                                    <span class="text-sm">ProCut</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Rating -->
+                        <div class="filter-section">
+                            <h4>Avaliação</h4>
+                            <div class="space-y-2">
+                                <label class="filter-option">
+                                    <input type="checkbox" class="filter-checkbox" data-filter="rating" data-value="5">
+                                    <span class="text-sm text-amber-500">★★★★★</span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" class="filter-checkbox" data-filter="rating" data-value="4">
+                                    <span class="text-sm text-amber-500">★★★★☆ ou mais</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button class="filter-apply-btn" id="applyFilters">
+                            Aplicar Filtros
+                        </button>
+                    </div>
+                </aside>
+
+                <!-- Products Grid -->
+                <div class="flex-1">
+                    <div class="flex items-center justify-between mb-6">
+                        <h1 class="text-3xl font-bold" style="font-family: 'Poppins', sans-serif; color: var(--jnakao-blue);">
+                            Ferramentas Elétricas
+                        </h1>
+                        <select class="bg-white border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-blue-500" id="sortSelect">
+                            <option value="relevant">Mais Relevantes</option>
+                            <option value="price-asc">Menor Preço</option>
+                            <option value="price-desc">Maior Preço</option>
+                            <option value="bestseller">Mais Vendidos</option>
+                        </select>
+                    </div>
+
+                    <div id="productsGrid" class="products-grid">
+                        <!-- Products will be inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ... existing footer code ... -->
+
+    <script src="https://unpkg.com/imask"></script>
+    <script src="main.js"></script>
+    <script src="categoria.js"></script>
+</body>
+</html>

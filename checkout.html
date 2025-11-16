@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Vibe Tools</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-white text-gray-900">
+    <!-- ... existing header code ... -->
+
+    <!-- Checkout Page -->
+    <section class="py-12 min-h-screen">
+        <div class="container mx-auto px-4 max-w-5xl">
+            <h1 class="text-3xl font-bold mb-8" style="font-family: 'Poppins', sans-serif;">
+                Finalizar Compra
+            </h1>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Checkout Form -->
+                <form id="checkoutForm" class="lg:col-span-2 space-y-6">
+                    <!-- Personal Data -->
+                    <div class="bg-gray-900 rounded-xl p-6">
+                        <h2 class="font-bold text-xl mb-6 flex items-center gap-2">
+                            <span class="bg-amber-500 text-black w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold">1</span>
+                            Dados Pessoais
+                        </h2>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Nome Completo *</label>
+                                <input type="text" required class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:border-amber-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">CPF *</label>
+                                <input type="text" id="cpfInput" required class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:border-amber-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">E-mail *</label>
+                                <input type="email" required class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:border-amber-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Telefone *</label>
+                                <input type="tel" id="phoneInput" required class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:border-amber-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Delivery Address -->
+                    <div class="bg-gray-900 rounded-xl p-6">
+                        <h2 class="font-bold text-xl mb-6 flex items-center gap-2">
+                            <span class="bg-amber-500 text-black w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold">2</span>
+                            Endereço de Entrega
+                        </h2>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium mb-2">CEP *</label>
+                                <input type="text" id="cepCheckout" required class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:border-amber-500">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium mb-2">Endereço *</label>
+                                <input type="text" required class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:border-amber-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Número *</label>
+                                <input type="text" required class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:border-amber-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Complemento</label>
+                                <input type="text" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:border-amber-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Bairro *</label>
+                                <input type="text" required class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:border-amber-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Cidade *</label>
+                                <input type="text" required class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:border-amber-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Method -->
+                    <div class="bg-gray-900 rounded-xl p-6">
+                        <h2 class="font-bold text-xl mb-6 flex items-center gap-2">
+                            <span class="bg-amber-500 text-black w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold">3</span>
+                            Forma de Pagamento
+                        </h2>
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-3 p-4 bg-gray-800 rounded-lg cursor-pointer hover:bg-gray-750 transition">
+                                <input type="radio" name="payment" value="pix" class="w-5 h-5 accent-amber-500">
+                                <div class="flex-1">
+                                    <p class="font-semibold">PIX</p>
+                                    <p class="text-sm text-green-400">Ganhe 5% de desconto</p>
+                                </div>
+                                <span class="text-2xl">📱</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 bg-gray-800 rounded-lg cursor-pointer hover:bg-gray-750 transition">
+                                <input type="radio" name="payment" value="card" class="w-5 h-5 accent-amber-500">
+                                <div class="flex-1">
+                                    <p class="font-semibold">Cartão de Crédito</p>
+                                    <p class="text-sm text-gray-400">Até 10x sem juros</p>
+                                </div>
+                                <span class="text-2xl">💳</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 bg-gray-800 rounded-lg cursor-pointer hover:bg-gray-750 transition">
+                                <input type="radio" name="payment" value="boleto" class="w-5 h-5 accent-amber-500">
+                                <div class="flex-1">
+                                    <p class="font-semibold">Boleto</p>
+                                    <p class="text-sm text-green-400">Ganhe 5% de desconto</p>
+                                </div>
+                                <span class="text-2xl">🏦</span>
+                            </label>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Order Summary -->
+                <div>
+                    <div class="bg-gray-900 rounded-xl p-6 sticky top-24">
+                        <h2 class="font-bold text-xl mb-6">Resumo</h2>
+                        
+                        <div id="orderItems" class="space-y-3 mb-6 max-h-64 overflow-y-auto">
+                            <!-- Items will be inserted here -->
+                        </div>
+
+                        <div class="space-y-3 border-t border-gray-800 pt-4">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-400">Subtotal</span>
+                                <span id="checkoutSubtotal">R$ 0,00</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-400">Frete</span>
+                                <span id="checkoutShipping">R$ 0,00</span>
+                            </div>
+                            <div class="flex justify-between text-sm text-green-400">
+                                <span>Desconto</span>
+                                <span id="checkoutDiscount">-R$ 0,00</span>
+                            </div>
+                            <div class="border-t border-gray-800 pt-3 flex justify-between text-xl font-bold">
+                                <span>Total</span>
+                                <span class="text-amber-500" id="checkoutTotal">R$ 0,00</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" form="checkoutForm" class="w-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-black py-4 rounded-lg font-bold text-lg transition transform hover:scale-105 mt-6">
+                            Confirmar Pedido
+                        </button>
+
+                        <div class="mt-6 pt-6 border-t border-gray-800 text-center">
+                            <p class="text-xs text-gray-400">🔒 Compra 100% segura e protegida</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ... existing footer code ... -->
+
+    <script src="https://unpkg.com/imask"></script>
+    <script src="main.js"></script>
+    <script src="checkout.js"></script>
+</body>
+</html>

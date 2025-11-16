@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Tools - Ferramentas Profissionais | Entrega Expressa SP</title>
+    <meta name="description" content="Loja de ferramentas profissionais com entrega expressa, frete grátis SP, desconto no PIX e as melhores marcas.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Store",
+      "name": "Vibe Tools",
+      "description": "Loja de ferramentas profissionais",
+      "url": "https://vibetools.com.br"
+    }
+    </script>
+</head>
+<body class="bg-white text-gray-900">
+    <!-- Top Yellow Banner -->
+    <div class="bg-blue-600 py-2 text-xs text-white">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <span>📧 contato@vibetools.com.br</span>
+                <span>📞 (11) 3000-0000</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="#" class="hover:underline">Rastreamento de Pedidos</a>
+                <a href="#" class="hover:underline">Trabalhe Conosco</a>
+                <a href="#" class="hover:underline">Central de Ajuda</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header Principal -->
+    <header class="bg-white border-b-2 border-gray-200 sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <!-- Row 1: Logo, Search, Icons -->
+            <div class="flex items-center justify-between py-3 gap-6">
+                <!-- Logo -->
+                <a href="index.html" class="logo flex-shrink-0">
+                    <img src="https://jnakao.vteximg.com.br/arquivos/logo-jnakao-white.png?v=637102937422300000" alt="Vibe Tools" class="h-10">
+                    <p class="text-xs text-gray-600 -mt-1">Ferramentas Profissionais</p>
+                </a>
+
+                <!-- Search Bar -->
+                <div class="search-container flex-1 max-w-2xl relative">
+                    <input 
+                        type="text" 
+                        id="searchInput"
+                        placeholder="O que você procura?"
+                        class="w-full px-4 py-2.5 bg-white border-2 border-gray-300 rounded text-sm focus:outline-none focus:border-red-600 transition"
+                    >
+                    <button class="absolute right-1 top-1/2 -translate-y-1/2 bg-blue-600 hover:bg-blue-700 text-white px-6 py-1.5 rounded transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </button>
+                    <!-- Autocomplete Dropdown -->
+                    <div id="searchAutocomplete" class="search-autocomplete hidden absolute top-full left-0 right-0 mt-2 bg-gray-800 border border-gray-700 rounded-lg shadow-xl max-h-96 overflow-y-auto z-50">
+                        <!-- Results will be inserted here -->
+                    </div>
+                </div>
+
+                <!-- Header Icons -->
+                <div class="flex items-center gap-4 flex-shrink-0">
+                    <a href="conta.html" class="flex flex-col items-center hover:text-red-600 transition text-center">
+                        <img src="https://jnakao.vteximg.com.br/arquivos/icon_user.png?v=637954374277830000" alt="Minha Conta" class="w-7 h-7">
+                        <span class="text-xs mt-1">Minha Conta</span>
+                    </a>
+                    <a href="carrinho.html" class="flex flex-col items-center hover:text-red-600 transition relative text-center">
+                        <img src="https://jnakao.vteximg.com.br/arquivos/icon_cart.png?v=637954374270900000" alt="Carrinho" class="w-7 h-7">
+                        <span class="text-xs mt-1">Carrinho</span>
+                        <span id="cartCount" class="badge hidden">0</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Navigation Bar -->
+            <div class="border-t border-gray-200 py-2">
+                <div class="flex items-center gap-4">
+                    <button id="megaMenuBtn" class="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded font-medium text-sm transition">
+                        <img src="https://jnakao.vteximg.com.br/arquivos/icon_menumobile.png?v=637954922581900000" alt="Menu" class="w-6 h-4">
+                        DEPARTAMENTOS
+                    </button>
+                    <nav class="dept-nav flex items-center gap-4 text-sm">
+                        <a class="dept-item" href="categoria.html">
+                            <img src="https://jnakao.vteximg.com.br/arquivos/icon_menu-1.png?v=637954749247170000" alt="" class="w-7 h-7">
+                            <span>Ferramentas Elétricas</span>
+                        </a>
+                        <a class="dept-item" href="categoria.html">
+                            <img src="https://jnakao.vteximg.com.br/arquivos/icon_menu-2.png?v=637954749248700000" alt="" class="w-7 h-7">
+                            <span>Ferramentas a Bateria</span>
+                        </a>
+                        <a class="dept-item" href="categoria.html">
+                            <img src="https://jnakao.vteximg.com.br/arquivos/icon_menu-3.png?v=637954749250270000" alt="" class="w-7 h-7">
+                            <span>Acessórios para Ferramentas</span>
+                        </a>
+                        <a class="dept-item" href="#" >
+                            <img src="https://jnakao.vteximg.com.br/arquivos/icon_menu-5.png?v=637954749253870000" alt="" class="w-7 h-7">
+                            <span>Jardim e Agrícola</span>
+                        </a>
+                        <a class="dept-item" href="#" >
+                            <img src="https://jnakao.vteximg.com.br/arquivos/icon_menu-6.png?v=637954749252000000" alt="" class="w-7 h-7">
+                            <span>Ferramentas Manuais</span>
+                        </a>
+                        <div class="ml-4 flex items-center gap-2">
+                            <a href="categoria.html" class="px-4 py-2 bg-amber-400 text-black rounded font-semibold text-sm">PROMOÇÕES</a>
+                            <a href="#" class="px-4 py-2 bg-black text-amber-400 rounded font-semibold text-sm">OUTLET</a>
+                        </div>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mega Menu -->
+    <div id="megaMenu" class="mega-menu hidden bg-gray-900 border-t border-gray-800 shadow-2xl">
+        <div class="container mx-auto px-4 py-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8" id="megaMenuContent">
+                <!-- Categories will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section bg-white py-4">
+        <div class="container mx-auto px-4">
+            <!-- Main Banner -->
+            <div class="main-banner mb-4">
+                <div class="swiper heroSwiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <div class="hero-slide relative h-96 bg-center bg-cover" style="background-image:url('https://casajnakao.vteximg.com.br/arquivos/ids/197717/PROMO-PROXXON-BANNER.png');">
+                                <span class="sr-only">Promoção Proxxon</span>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="hero-slide relative">
+                                <img src="https://casajnakao.vteximg.com.br/arquivos/ids/197713/BANNER-FURADEIRAS.png" alt="Banner Furadeiras" class="w-full h-auto">
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="hero-slide relative">
+                                <img src="https://casajnakao.vteximg.com.br/arquivos/ids/197718/MAKITA-BANNER.png" alt="Banner Makita" class="w-full h-auto">
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="hero-slide bg-gradient-to-r from-orange-900 to-gray-900 h-96 flex items-center justify-center relative">
+                                <div class="text-center z-10 px-4">
+                                    <h2 class="text-5xl font-bold mb-4" style="font-family: 'Poppins', sans-serif;">
+                                        Lançamentos<br><span class="text-amber-500">2025</span>
+                                    </h2>
+                                    <p class="text-xl mb-6 text-gray-300">As melhores marcas do mercado</p>
+                                    <a href="categoria.html" class="cta-button inline-block">Conhecer</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="hero-slide bg-gradient-to-r from-amber-900 to-gray-900 h-96 flex items-center justify-center relative">
+                                <div class="text-center z-10 px-4">
+                                    <h2 class="text-5xl font-bold mb-4" style="font-family: 'Poppins', sans-serif;">
+                                        Entrega Expressa<br><span class="text-amber-500">em até 2h</span>
+                                    </h2>
+                                    <p class="text-xl mb-6 text-gray-300">Para regiões selecionadas de SP</p>
+                                    <a href="#" class="cta-button inline-block">Saiba Mais</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+
+            <!-- Trust Badges Grid -->
+            <div class="grid grid-cols-5 gap-4 mb-6">
+                <div class="text-center bg-gray-50 p-4 rounded border border-gray-200">
+                    <div class="w-16 h-16 mx-auto mb-2 flex items-center justify-center">
+                        <img src="https://jnakao.vteximg.com.br/arquivos/tip_01.png" alt="tip 1" class="max-w-full max-h-16">
+                    </div>
+                    <p class="text-xs font-semibold text-gray-800">Máquinas e<br>Ferramentas</p>
+                </div>
+                <div class="text-center bg-gray-50 p-4 rounded border border-gray-200">
+                    <div class="w-16 h-16 mx-auto mb-2 flex items-center justify-center">
+                        <img src="https://jnakao.vteximg.com.br/arquivos/tip_02.png" alt="tip 2" class="max-w-full max-h-16">
+                    </div>
+                    <p class="text-xs font-semibold text-gray-800">Mais de<br>1 Milhão Clientes</p>
+                </div>
+                <div class="text-center bg-gray-50 p-4 rounded border border-gray-200">
+                    <div class="w-16 h-16 mx-auto mb-2 flex items-center justify-center">
+                        <img src="https://jnakao.vteximg.com.br/arquivos/tip_03.png" alt="tip 3" class="max-w-full max-h-16">
+                    </div>
+                    <p class="text-xs font-semibold text-gray-800">Parcele em<br>até 12x</p>
+                </div>
+                <div class="text-center bg-gray-50 p-4 rounded border border-gray-200">
+                    <div class="w-16 h-16 mx-auto mb-2 flex items-center justify-center">
+                        <img src="https://jnakao.vteximg.com.br/arquivos/tip_04.png" alt="tip 4" class="max-w-full max-h-16">
+                    </div>
+                    <p class="text-xs font-semibold text-gray-800">Atuação<br>Há 35 anos</p>
+                </div>
+                <div class="text-center bg-gray-50 p-4 rounded border border-gray-200">
+                    <div class="w-16 h-16 mx-auto mb-2 bg-white rounded-full border-2 border-red-600 flex items-center justify-center">
+                        <img src="https://jnakao.vteximg.com.br/arquivos/tip_05.png" alt="tip 5" class="max-w-full max-h-12">
+                    </div>
+                    <p class="text-xs font-semibold text-gray-800">100%<br>Seguro</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ofertas do Dia -->
+    <section class="product-shelf py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-3xl font-bold" style="font-family: 'Poppins', sans-serif;">
+                    ⚡ Ofertas do Dia
+                </h2>
+                <a href="categoria.html" class="text-amber-500 hover:text-amber-400 font-semibold">Ver todas →</a>
+            </div>
+            <div class="swiper productsSwiper">
+                <div class="swiper-wrapper" id="ofertasShelf">
+                    <!-- Products will be inserted here -->
+                </div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blocos de Confiança -->
+    <section class="trust-badges py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="trust-badge bg-gray-900 p-6 rounded-xl text-center hover:bg-gray-800 transition">
+                    <div class="text-4xl mb-3">🚚</div>
+                    <h3 class="font-semibold mb-2">Frete Grátis</h3>
+                    <p class="text-sm text-gray-400">SP capital acima de R$ 199</p>
+                </div>
+                <div class="trust-badge bg-gray-900 p-6 rounded-xl text-center hover:bg-gray-800 transition">
+                    <div class="text-4xl mb-3">💳</div>
+                    <h3 class="font-semibold mb-2">Parcele em até 10x</h3>
+                    <p class="text-sm text-gray-400">Sem juros no cartão</p>
+                </div>
+                <div class="trust-badge bg-gray-900 p-6 rounded-xl text-center hover:bg-gray-800 transition">
+                    <div class="text-4xl mb-3">🔒</div>
+                    <h3 class="font-semibold mb-2">Compra Segura</h3>
+                    <p class="text-sm text-gray-400">Certificado SSL</p>
+                </div>
+                <div class="trust-badge bg-gray-900 p-6 rounded-xl text-center hover:bg-gray-800 transition">
+                    <div class="text-4xl mb-3">↩️</div>
+                    <h3 class="font-semibold mb-2">Troca Garantida</h3>
+                    <p class="text-sm text-gray-400">30 dias para trocar</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mais Vendidos -->
+    <section class="product-shelf py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-3xl font-bold" style="font-family: 'Poppins', sans-serif;">
+                    🔥 Mais Vendidos
+                </h2>
+                <a href="categoria.html" class="text-amber-500 hover:text-amber-400 font-semibold">Ver todos →</a>
+            </div>
+            <div class="swiper productsSwiper">
+                <div class="swiper-wrapper" id="maisVendidosShelf">
+                    <!-- Products will be inserted here -->
+                </div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lançamentos -->
+    <section class="product-shelf py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-3xl font-bold" style="font-family: 'Poppins', sans-serif;">
+                    ✨ Lançamentos
+                </h2>
+                <a href="categoria.html" class="text-amber-500 hover:text-amber-400 font-semibold">Ver todos →</a>
+            </div>
+            <div class="swiper productsSwiper">
+                <div class="swiper-wrapper" id="lancamentosShelf">
+                    <!-- Products will be inserted here -->
+                </div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery (images from @1234.txt) -->
+    <section class="py-8 bg-white">
+        <div class="container mx-auto px-4">
+            <h3 class="text-xl font-semibold mb-4">Galeria</h3>
+            <div class="flex flex-wrap gap-4">
+                <img src="https://jnakao.vteximg.com.br/arquivos/tip_01.png?v=2" alt="tip 01" class="h-20 object-contain">
+                <img src="https://jnakao.vteximg.com.br/arquivos/tip_02.png?v=2" alt="tip 02" class="h-20 object-contain">
+                <img src="https://jnakao.vteximg.com.br/arquivos/tip_03.png?v=2" alt="tip 03" class="h-20 object-contain">
+                <img src="https://jnakao.vteximg.com.br/arquivos/tip_04.png?v=2" alt="tip 04" class="h-20 object-contain">
+                <img src="https://jnakao.vteximg.com.br/arquivos/tip_05.png?v=2" alt="tip 05" class="h-20 object-contain">
+                <img src="https://casajnakao.vteximg.com.br/arquivos/ids/170814/ico_marca_3.jpg?v=637002704674300000" alt="Proxxon" class="h-20 object-contain">
+                <img src="https://casajnakao.vteximg.com.br/arquivos/ids/170815/ico_marca_4.jpg?v=637002704684130000" alt="Makita" class="h-20 object-contain">
+                <img src="https://casajnakao.vteximg.com.br/arquivos/ids/185472/logo-starrentt-jnakao.png?v=637678283060730000" alt="Starrett" class="h-20 object-contain">
+                <img src="https://casajnakao.vteximg.com.br/arquivos/ids/181637/LOGO-NKF-2.png?v=637443575280970000" alt="NKF" class="h-20 object-contain">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container mx-auto px-4">
+            <div class="brand">
+                <img src="https://jnakao.vteximg.com.br/arquivos/logo-jnakao-white.png?v=637102937422300000" alt="Vibe Tools">
+                <div>
+                    <h4 style="margin-bottom:6px;">Vibe Tools</h4>
+                    <p class="text-sm text-gray-600">Ferramentas profissionais — entrega rápida e atendimento especializado.</p>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>Ajuda</h4>
+                <a href="#">Rastreamento de Pedidos</a>
+                <a href="#">Trocas e Devoluções</a>
+                <a href="#">Central de Atendimento</a>
+                <a href="#">Política de Privacidade</a>
+            </div>
+
+            <div>
+                <div class="newsletter">
+                    <h4>Receba ofertas</h4>
+                    <p class="text-sm text-gray-600 mb-2">Assine e ganhe 5% no primeiro PIX.</p>
+                    <form id="newsletterForm" class="flex flex-col">
+                        <input type="email" placeholder="seu@email.com" aria-label="email">
+                        <button class="subscribe-btn">Assinar</button>
+                    </form>
+
+                    <div class="mt-4 payments flex items-center" aria-hidden="true">
+                        <img src="https://jnakao.vteximg.com.br/arquivos/pay_01.png?v=2" alt="pay" />
+                        <img src="https://jnakao.vteximg.com.br/arquivos/pay_03.png?v=2" alt="pay" />
+                        <img src="https://jnakao.vteximg.com.br/arquivos/pay_04.png?v=2" alt="pay" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container mx-auto px-4 bottom">
+            <div>© 2025 Vibe Tools — Todos os direitos reservados</div>
+            <div>Rua Paes Leme, 104 - Pinheiros, São Paulo - CEP: 05424-010</div>
+        </div>
+    </footer>
+
+    <!-- Floating Sidebar -->
+    <div class="floating-sidebar fixed right-4 bottom-4 flex flex-col gap-3 z-40">
+        <a href="https://wa.me/5511900000000" target="_blank" class="floating-btn bg-blue-500 hover:bg-blue-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition hover:scale-110">
+            <img src="https://jnakao.vteximg.com.br/arquivos/icon_whats.png?v=637954374279400000" alt="WhatsApp" class="w-7 h-7">
+        </a>
+        <button id="backToTop" class="floating-btn bg-gray-800 hover:bg-gray-700 text-amber-500 w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition hover:scale-110 hidden">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="fixed top-20 right-4 z-50 flex flex-col gap-2">
+        <!-- Toasts will be inserted here -->
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://unpkg.com/imask"></script>
+    <script src="main.js"></script>
+</body>
+</html>
